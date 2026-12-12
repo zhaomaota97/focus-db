@@ -14,6 +14,8 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD}
       POSTGRES_DB: platform
       TZ: Asia/Shanghai
+      # 供 init/10-apps.sh 建各应用的库与账号
+      CAIXIN_DB_PASSWORD: ${CAIXIN_DB_PASSWORD}
     volumes:
       - pg-data:/var/lib/postgresql/data
       - ./init:/docker-entrypoint-initdb.d:ro
