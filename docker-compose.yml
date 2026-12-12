@@ -1,0 +1,34 @@
+# 共享 PostgreSQL —— 给多个应用用，每个应用一个库 + 一个专用账号。
+#
+# 只挂在 `data` 网络（external）上，不建任何 Traefik 路由，公网不可达。
+# 应用容器需要把 `data` 网络加进自己的 compose 才能连到 platform-postgres:5432。
+#
+# 部署：推 main → focus-infra 流水线（type: compose，domain 留空）
+services:
+  platform-postgres:
+    image: postgres:16-alpine
+    container_name: platform-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: platform
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD}
+      POSTGRES_DB: platform
+      TZ: Asia/Shanghai
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d:ro
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U platform -d platform"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - data
+
+volumes:
+  pg-data:
+
+networks:
+  data:
+    external: true
