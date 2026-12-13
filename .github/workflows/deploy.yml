@@ -8,7 +8,7 @@ on:
 # 共享 PostgreSQL：内网服务，不占域名（domain 留空 → 不建路由、跳过 HTTP 健康检查）
 jobs:
   deploy:
-    uses: zhaomaota97/focus-infra/.github/workflows/deploy-app.yml@v1
+    uses: zhaomaota97/focus-infra/.github/workflows/deploy-app.yml@v2
     with:
       app: focus-db
       type: compose
